@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+*.iml
+.DS_Store
+keystore.properties
+*.jks
+design/shots/
+.claude/settings.local.json
+
+# Design work: references include third-party store screenshots and personal device screenshots
+design/

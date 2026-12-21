@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test, lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # This repository uses SHA-256 object IDs, which actions/checkout can't fetch yet.
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch -q --depth=1 origin "$GITHUB_REF"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --oneline
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build, unit tests and lint
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug --continue --stacktrace
+
+      # Gradle can print BUILD SUCCESSFUL with zero tests run; fail loudly instead.
+      - name: Check test results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          files = glob.glob("app/build/test-results/**/*.xml", recursive=True)
+          tests = failures = 0
+          lines = ["| Suite | Tests | Failures |", "|---|---|---|"]
+          for p in sorted(files):
+              r = ET.parse(p).getroot()
+              t, f = int(r.get("tests", 0)), int(r.get("failures", 0)) + int(r.get("errors", 0))
+              tests, failures = tests + t, failures + f
+              lines.append(f"| {r.get('name').split('.')[-1]} | {t} | {f} |")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write(f"### Unit tests: {tests} run, {failures} failed\n\n" + "\n".join(lines) + "\n")
+          print(f"{tests} tests, {failures} failures")
+          sys.exit(1 if failures or tests == 0 else 0)
+          PY
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Thunder</string>
+    <string name="widget_level">Battery level</string>
+    <string name="widget_power">Power</string>
+    <string name="widget_temp">Temperature</string>
+    <string name="widget_health">Battery health</string>
+</resources>

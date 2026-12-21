@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="phone.css">
+<style>
+html,body{background:#111112}
+body{width:1280px;height:640px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#F3F2EF;
+  font-feature-settings:"cv05","cv08","cv11"}
+.aura{position:absolute;inset:0;background:
+  radial-gradient(60% 80% at 82% 55%, rgba(92,194,138,.30), transparent 60%),
+  radial-gradient(40% 60% at 96% 10%, rgba(198,210,92,.16), transparent 60%)}
+.copy{position:absolute;left:72px;top:170px;width:440px}
+h1{font-weight:500;font-size:76px;letter-spacing:-.03em;line-height:1}
+p{font-size:24px;line-height:34px;color:rgba(243,242,239,.68);margin-top:22px}
+.tags{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.tags span{font-size:15px;font-weight:500;padding:9px 15px;border-radius:99px;background:rgba(92,194,138,.16);color:#BDEBD0}
+.phones{position:absolute;right:40px;top:60px;width:700px;height:700px}
+.phones .phone{position:absolute;transform-origin:top left}
+.p1{left:0;top:80px;transform:scale(.78)}
+.p2{left:200px;top:10px;transform:scale(.9);z-index:2}
+.p3{left:415px;top:80px;transform:scale(.78)}
+</style>
+<div class="aura"></div>
+<div class="copy">
+  <h1>Thunder</h1>
+  <p>See what your battery is really doing: live current, real capacity and every charge. Free, with no ads.</p>
+  <div class="tags"><span>Live mA and watts</span><span>Battery health</span><span>Alarms</span><span>Widgets</span></div>
+</div>
+<div class="phones">
+  <div class="phone p1"><img src="../../docs/raw/now.png"></div>
+  <div class="phone p2"><img src="../../docs/raw/charging.png"></div>
+  <div class="phone p3"><img src="../../docs/raw/health.png"></div>
+</div>
