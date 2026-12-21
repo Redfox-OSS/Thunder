@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The cell: a plain rounded rectangle, liquid at about two thirds. 108dp canvas, mark inside the 66dp safe zone. -->
+<!-- The cell: a plain rounded rectangle, liquid at about half. 108dp canvas; the mark stays small and squat, well inside
+     the 66dp safe zone, because launchers like One UI crop the canvas tightly. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:pathData="M42,27 L66,27 A5,5 0 0 1 71,32 L71,76 A5,5 0 0 1 66,81 L42,81 A5,5 0 0 1 37,76 L37,32 A5,5 0 0 1 42,27 Z"/>
-    <path android:fillColor="#FFFFFFFF" android:pathData="M42,52 Q48,49 54,52 T66,52 L66,74 A2,2 0 0 1 64,76 L44,76 A2,2 0 0 1 42,74 Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:pathData="M44.5,36 L63.5,36 A4.5,4.5 0 0 1 68,40.5 L68,67.5 A4.5,4.5 0 0 1 63.5,72 L44.5,72 A4.5,4.5 0 0 1 40,67.5 L40,40.5 A4.5,4.5 0 0 1 44.5,36 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M44,54 Q49,52 54,54 T64,54 L64,66.5 A1.5,1.5 0 0 1 62.5,68 L45.5,68 A1.5,1.5 0 0 1 44,66.5 Z"/>
 </vector>
