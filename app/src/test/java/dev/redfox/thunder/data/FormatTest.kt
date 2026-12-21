@@ -8,9 +8,9 @@ class FormatTest {
     init { Locale.setDefault(Locale.US) }
 
     @Test fun `durations read the same everywhere`() {
-        assertEquals("40 s", Fmt.duration(40_000))
-        assertEquals("12 m", Fmt.duration(12 * 60_000L))
-        assertEquals("4 h 31 m", Fmt.duration((4 * 60 + 31) * 60_000L))
+        assertEquals("40\u00A0s", Fmt.duration(40_000))
+        assertEquals("12\u00A0m", Fmt.duration(12 * 60_000L))
+        assertEquals("4\u00A0h\u00A031\u00A0m", Fmt.duration((4 * 60 + 31) * 60_000L))
         assertEquals(Fmt.duration(7_380_000), Fmt.short(7_380_000))
     }
 

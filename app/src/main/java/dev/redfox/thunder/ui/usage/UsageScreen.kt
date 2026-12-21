@@ -163,7 +163,7 @@ fun UsageScreen(live: Live?, onSettings: () -> Unit) {
                         title = a.name,
                         subtitle = "${Fmt.duration(a.foregroundMs)} on screen",
                         leading = { AppIcon(a.pkg, color) },
-                        value = if (a.mah >= 0.05f) "${Fmt.oneDecimal(a.mah)} mAh" else "–",
+                        value = when { a.mah >= 10f -> "${Fmt.int(a.mah)} mAh"; a.mah >= 0.05f -> "${Fmt.oneDecimal(a.mah)} mAh"; else -> "–" },
                         divider = i < apps.lastIndex,
                     )
                 }

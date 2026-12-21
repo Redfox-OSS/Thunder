@@ -155,10 +155,15 @@ fun CellLabel(value: String, unit: String = "%") {
     val colors = BedrockTheme.colors
     val type = BedrockTheme.typography
     // The numeral for the level; long values (a mAh total) drop to figureLarge so they fit the cell.
-    val style = if (value.length + unit.length > 4) type.headline else type.figureLarge
+    val long = value.length + unit.length > 4
+    val style = if (long) type.headline else type.figureLarge
     Row(verticalAlignment = Alignment.Bottom) {
-        Text(value, style = style, color = colors.textPrimary)
-        Text(unit, style = type.headline, color = colors.textSecondary, modifier = Modifier.padding(bottom = 4.dp, start = 1.dp))
+        Text(value, style = style, color = colors.textPrimary, maxLines = 1, softWrap = false)
+        // The unit never outgrows its number: small beside a long value, headline beside the big level.
+        Text(
+            unit, style = if (long) type.caption else type.headline, color = colors.textSecondary, maxLines = 1, softWrap = false,
+            modifier = Modifier.padding(bottom = if (long) 2.dp else 4.dp, start = if (long) 3.dp else 1.dp),
+        )
     }
 }
 
@@ -178,9 +183,9 @@ fun Sentence(text: AnnotatedString, modifier: Modifier = Modifier) {
     val colors = BedrockTheme.colors
     Text(
         text,
-        style = BedrockTheme.typography.bodyLarge,
+        style = BedrockTheme.typography.body,
         color = colors.textSecondary,
-        modifier = modifier.fillMaxWidth().padding(top = BrSpacing.XL).revealOnEnter(2),
+        modifier = modifier.fillMaxWidth().padding(top = BrSpacing.XL, end = BrSpacing.L).revealOnEnter(2),
     )
 }
 
@@ -189,11 +194,14 @@ fun Sentence(text: AnnotatedString, modifier: Modifier = Modifier) {
 fun sentence(raw: String): AnnotatedString {
     val strong = BedrockTheme.colors.textPrimary
     return buildAnnotatedString {
-        raw.split("*").forEachIndexed { i, part ->
+        // A number keeps its unit on the same line ("412 mAh", "7.5 W").
+        NumberUnit.replace(raw, "$1\u00A0").split("*").forEachIndexed { i, part ->
             if (i % 2 == 1) withStyle(SpanStyle(color = strong, fontWeight = FontWeight.Medium)) { append(part) } else append(part)
         }
     }
 }
+
+private val NumberUnit = Regex("""(\d\*?) (?=\*?[a-zA-Z%°])""")
 
 /** A quiet section title between groups. */
 @Composable

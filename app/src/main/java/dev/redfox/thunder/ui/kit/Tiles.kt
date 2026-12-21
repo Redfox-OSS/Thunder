@@ -54,9 +54,11 @@ private fun InfoTile(t: Tile, modifier: Modifier) {
         val long = t.value.length + (t.unit?.length ?: 0) > 7
         when {
             // Nothing to show: say why in the value's place instead of a lone dash.
-            missing -> Text(t.caption ?: "Not reported", style = type.headline, color = colors.textSecondary)
+            missing -> Text(t.caption ?: "Not reported", style = type.label, color = colors.textSecondary)
             numeric -> Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                val style = if (long) type.figureLarge.copy(fontSize = 24.sp, lineHeight = 28.sp) else type.figureLarge
+                // Smaller than the readouts beside the cell, so the tiles read as detail under the hero.
+                val style = if (long) type.figureLarge.copy(fontSize = 22.sp, lineHeight = 26.sp)
+                else type.figureLarge.copy(fontSize = 26.sp, lineHeight = 30.sp)
                 RollingNumber(t.value, style, colors.textPrimary)
                 if (t.unit != null) {
                     Text(t.unit, style = type.caption, color = colors.textSecondary, maxLines = 1, softWrap = false,
@@ -64,7 +66,7 @@ private fun InfoTile(t: Tile, modifier: Modifier) {
                 }
             }
             // Words ("Good", "Li-ion") sit smaller than numbers so they don't outshout them.
-            else -> Text(t.value, style = type.headline, color = colors.textPrimary, maxLines = 2)
+            else -> Text(t.value, style = type.label, color = colors.textPrimary, maxLines = 2)
         }
         if (t.caption != null && !missing) {
             Spacer(Modifier.size(2.dp))

@@ -37,9 +37,10 @@ object Fmt {
         val h = totalMin / 60
         val m = totalMin % 60
         return when {
-            h > 0 -> "$h h $m m"
-            totalMin > 0 -> "$m m"
-            else -> "${abs(ms) / 1000} s"
+            // Non-breaking spaces: a duration never splits across lines.
+            h > 0 -> "$h\u00A0h\u00A0$m\u00A0m"
+            totalMin > 0 -> "$m\u00A0m"
+            else -> "${abs(ms) / 1000}\u00A0s"
         }
     }
 
