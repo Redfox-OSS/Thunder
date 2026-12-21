@@ -31,13 +31,13 @@ or newer). Updates are signed with the same key, so later releases install over 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/now.png" width="210" alt="Now: the cell at 62% while draining at 562 mA, with power, temperature and voltage beside it and about 10 hours 42 minutes left">
-  <img src="docs/screenshots/charging.png" width="210" alt="Charging: the cell at 43% with bubbles rising, charging at 1,838 mA and 7.4 W, full in 2 hours 2 minutes">
+  <img src="docs/screenshots/now.png" width="210" alt="Now: the cell at 62% while draining at 538 mA, with power, temperature and voltage beside it and about 10 hours 42 minutes left">
+  <img src="docs/screenshots/charging.png" width="210" alt="Charging: the cell at 43% with bubbles rising, charging at 1,838 mA and 7.4 W, full in 2 hours 2 minutes, named as Samsung super fast charging">
   <img src="docs/screenshots/full.png" width="210" alt="Full: the cell filled to the brim at 100%, with a band of light rising through it">
 </p>
 <p align="center">
   <img src="docs/screenshots/now-tiles.png" width="210" alt="Now, scrolled: tiles for screen-on and screen-off drain per hour, deep sleep, battery used, charge held now, design capacity, health and cycles">
-  <img src="docs/screenshots/charging-tiles.png" width="210" alt="Charging, scrolled: the last 15 minutes of current as a live graph, and tiles for this charge: started at 16:42 from 38%, 310 mAh added, lowest and highest current">
+  <img src="docs/screenshots/charging-tiles.png" width="210" alt="Charging, scrolled: the last 15 minutes of current as a live graph, and tiles for this charge: super fast charging with a 25 W charger, started 12 minutes ago at 38%, 310 mAh added, lowest and highest current">
   <img src="docs/screenshots/usage.png" width="210" alt="Usage: 1,370 mAh used today shown as green layers in the cell, one per app, and the app breakdown led by Chrome">
 </p>
 <p align="center">
