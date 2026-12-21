@@ -24,7 +24,7 @@ class Demo(val scene: DemoScene) {
     fun reading(): Reading {
         val t = now
         return when (scene) {
-            DemoScene.Charging -> Reading(t, 43, ChargeState.Charging, Plug.Ac, jitter(1903, 70), 4012, 34.6f, 2580, 184, 2, "Li-ion", true)
+            DemoScene.Charging -> Reading(t, 43, ChargeState.Charging, Plug.Ac, jitter(1903, 70), 4012, 34.6f, 2580, 184, 2, "Li-ion", true, chargerW = 25f)
             DemoScene.Draining -> Reading(t, 62, ChargeState.Discharging, Plug.None, -jitter(570, 45), 3875, 36.2f, 3540, 184, 2, "Li-ion", true)
             DemoScene.Full -> Reading(t, 100, ChargeState.Full, Plug.Usb, jitter(4, 3), 4345, 31.8f, 5720, 184, 2, "Li-ion", true)
         }

@@ -16,6 +16,7 @@ import dev.redfox.bedrock.theme.BrShapes
 import dev.redfox.thunder.R
 import dev.redfox.thunder.data.CapacitySource
 import dev.redfox.thunder.data.ChargeState
+import dev.redfox.thunder.data.ChargeTypes
 import dev.redfox.thunder.data.Fmt
 import dev.redfox.thunder.data.Live
 import dev.redfox.thunder.data.Settings
@@ -140,7 +141,8 @@ private fun nowSentence(live: Live, settings: Settings): String {
         r.plugged -> {
             val full = live.etaMs?.let { "Full in *${Fmt.duration(it)}*." } ?: "Working out how long it needs."
             val target = live.etaTargetMs?.let { " *${settings.chargeTarget}%* at *${Fmt.clock(r.timeMs + it)}*." } ?: ""
-            full + target
+            val type = ChargeTypes.of(live)?.let { "*${it.name}.* " } ?: ""
+            type + full + target
         }
         else -> {
             val left = live.etaMs?.let { "At this rate, *${Fmt.duration(it)}* left." } ?: "Working out how long it lasts."

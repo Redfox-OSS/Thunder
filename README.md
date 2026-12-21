@@ -54,7 +54,11 @@ hatched band at the top. On Usage, today's battery use is stacked in layers, one
 - Deep sleep: how much of the screen-off time the phone actually slept.
 
 **Charging**
-- How fast your charger really is: slow, standard, fast or very fast, from the watts it actually delivers.
+- What kind of charging you're getting, by name: SUPERVOOC or VOOC on OnePlus, OPPO and realme, HyperCharge on
+  Xiaomi, Redmi and POCO, FlashCharge on vivo and iQOO, TurboPower on Motorola, super fast charging (and 2.0) on
+  Samsung, and fast, standard or slow charging everywhere else. A maker's own name only shows when the battery is
+  actually taking that maker's speed (or the charger negotiated it), which happens only with the official charger
+  and cable.
 - Each charge's start, energy added, lowest and highest current, peak temperature and the cycles it cost.
 
 **Health**

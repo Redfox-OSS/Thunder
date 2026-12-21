@@ -42,6 +42,8 @@ data class Session(
     val screenOnMah: Float = 0f,
     val screenOffMah: Float = 0f,
     val plug: String = "",
+    /** Charging: the most power the battery took, averaged over a minute so one spike doesn't count. */
+    val peakW: Float = 0f,
 ) {
     val avgMa: Int get() = if (count == 0) 0 else (sumMa / count).roundToInt()
 }
@@ -197,6 +199,11 @@ class Monitor(
         }
         val recent = trace.filter { it.timeMs >= r.timeMs - 120_000 }
         val recentMa = if (recent.isEmpty()) r.currentMa else recent.map { it.currentMa }.average().roundToInt()
+        val minute = recent.filter { it.timeMs >= r.timeMs - 60_000 }
+        if (session!!.kind == SessionKind.Charge && minute.size >= 5 && r.timeMs - minute.first().timeMs >= 30_000) {
+            val w = minute.map { it.currentMa.toFloat() * it.voltageMv / 1_000_000f }.average().toFloat()
+            if (w > session!!.peakW) session = session!!.copy(peakW = w)
+        }
         val s = session!!
         val elapsedH = (r.timeMs - s.startMs) / 3_600_000f
         var eta: Long? = null
@@ -249,7 +256,7 @@ class Monitor(
             sumMa = j.getDouble("sumMa"), count = j.getInt("count"), maxTempC = j.getDouble("maxTempC").toFloat(),
             screenOnMs = j.getLong("screenOnMs"), screenOffMs = j.getLong("screenOffMs"), deepSleepMs = j.getLong("deepSleepMs"),
             screenOnMah = j.getDouble("screenOnMah").toFloat(), screenOffMah = j.getDouble("screenOffMah").toFloat(),
-            plug = j.optString("plug"),
+            plug = j.optString("plug"), peakW = j.optDouble("peakW", 0.0).toFloat(),
         )
     }.getOrNull()
 
@@ -261,7 +268,7 @@ class Monitor(
                 .put("count", s.count).put("maxTempC", s.maxTempC.toDouble()).put("screenOnMs", s.screenOnMs)
                 .put("screenOffMs", s.screenOffMs).put("deepSleepMs", s.deepSleepMs)
                 .put("screenOnMah", s.screenOnMah.toDouble()).put("screenOffMah", s.screenOffMah.toDouble())
-                .put("plug", s.plug).put("savedMs", System.currentTimeMillis())
+                .put("plug", s.plug).put("peakW", s.peakW.toDouble()).put("savedMs", System.currentTimeMillis())
             prefs.edit().putString("session", j.toString()).apply()
         }
         if (usage.isNotEmpty()) {

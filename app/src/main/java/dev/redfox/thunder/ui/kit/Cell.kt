@@ -115,7 +115,7 @@ fun BatteryCell(
         when { full -> 0f; mode == CellMode.Charging -> 1f; else -> 0.7f },
         tween(BrDurations.Linger), label = "swell",
     )
-    val pace = animateFloatAsState(if (mode == CellMode.Charging) 0.42f else 0.22f, tween(BrDurations.Linger), label = "pace")
+    val pace = animateFloatAsState(if (mode == CellMode.Charging) 0.95f else 0.55f, tween(BrDurations.Linger), label = "pace")
 
     // Wave phase (in cycles) and bubble flow, read only in draw, so a frame never recomposes anything.
     val wave = remember { mutableFloatStateOf(0f) }
@@ -141,6 +141,9 @@ fun BatteryCell(
     // because there the gap at the top means lost capacity.
     val headroom by animateFloatAsState(if (liquidMode && !full) 0.93f else 1f, BrMotion.glide(), label = "headroom")
 
+    // Reused every frame, so the wave allocates nothing while it moves.
+    val backPath = remember { Path() }
+    val frontPath = remember { Path() }
     val shape = RoundedCornerShape(CellRadius)
     val hatch = colors.textPrimary.copy(alpha = 0.07f)
     val hatchEdge = colors.textPrimary.copy(alpha = 0.28f)
@@ -171,9 +174,9 @@ fun BatteryCell(
                     val amp = 4.5.dp.toPx() * swell.value
                     val t = wave.floatValue
                     // Back wave: lighter, a little higher, longer, drifting the other way.
-                    drawPath(wavePath(topY - amp * 0.6f, amp * 0.85f, 0.85f, -t * 0.8f + 0.35f), surface.copy(alpha = 0.38f))
+                    drawPath(wavePath(backPath, topY - amp * 0.6f, amp * 0.85f, 0.85f, -t * 0.8f + 0.35f), surface.copy(alpha = 0.38f))
                     // Front wave: the liquid itself.
-                    val front = wavePath(topY, amp, 1.15f, t)
+                    val front = wavePath(frontPath, topY, amp, 1.15f, t)
                     drawPath(front, Brush.verticalGradient(listOf(surface, middle, floor), startY = topY - amp, endY = h))
                     clipPath(front) {
                         // Light inside the liquid, like Bedrock's aura: the partner hue from the top corner and a
@@ -211,11 +214,12 @@ fun BatteryCell(
 }
 
 /** A filled sine surface: [cycles] crests across the cell, shifted by [phase] (in cycles). */
-private fun DrawScope.wavePath(topY: Float, amp: Float, cycles: Float, phase: Float): Path {
+private fun DrawScope.wavePath(path: Path, topY: Float, amp: Float, cycles: Float, phase: Float): Path {
     val w = size.width
-    val path = Path()
+    path.rewind()
     path.moveTo(0f, size.height)
-    val steps = 40
+    // One point every ~2 px, so the crest stays round however fast it moves.
+    val steps = (w / 2f).toInt().coerceIn(48, 160)
     for (i in 0..steps) {
         val x = w * i / steps
         val y = topY + amp * sin((x / w * cycles + phase) * 2f * PI.toFloat())
@@ -275,14 +279,8 @@ private fun DrawScope.drawSheen(t: Float, strength: Float, tint: Color) {
     }
 }
 
-/** Glass: a soft vertical reflection near the left edge, and level marks every 10% on the right. */
+/** Level marks every 10% on the right edge, longer at the half. */
 private fun DrawScope.drawGlass(ink: Color) {
-    val x = size.width * 0.16f
-    val w = size.width * 0.09f
-    drawRect(
-        Brush.horizontalGradient(listOf(Color.Transparent, ink.copy(alpha = 0.10f), Color.Transparent), startX = x, endX = x + w),
-        topLeft = Offset(x, size.height * 0.04f), size = Size(w, size.height * 0.92f),
-    )
     for (i in 1..9) {
         val y = size.height * (1f - i / 10f)
         val len = (if (i == 5) 12 else 6).dp.toPx()

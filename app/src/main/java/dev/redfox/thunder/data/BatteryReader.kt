@@ -27,6 +27,8 @@ data class Reading(
     val health: Int,
     val technology: String,
     val screenOn: Boolean,
+    /** What the charger agreed to supply, from its negotiated maximum current and voltage, if the phone says. */
+    val chargerW: Float? = null,
 ) {
     val plugged: Boolean get() = plug != Plug.None
     /** Positive while charging. */
@@ -120,6 +122,9 @@ class BatteryReader(private val context: Context) {
         }?.let { if (settings.dualCell) it * 2 else it }
 
         val cycles = sticky?.getIntExtra("android.os.extra.CYCLE_COUNT", -1)?.takeIf { it >= 0 }
+        val maxUa = sticky?.getIntExtra("max_charging_current", 0) ?: 0
+        val maxUv = sticky?.getIntExtra("max_charging_voltage", 0) ?: 0
+        val chargerW = (maxUa / 1_000_000f * maxUv / 1_000_000f).takeIf { plugged != 0 && it in 2f..250f }
         val reading = Reading(
             timeMs = System.currentTimeMillis(),
             level = level.coerceIn(0, 100),
@@ -134,6 +139,7 @@ class BatteryReader(private val context: Context) {
                 ?: BatteryManager.BATTERY_HEALTH_UNKNOWN,
             technology = sticky?.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)?.takeIf { it.isNotBlank() } ?: "Li-ion",
             screenOn = power.isInteractive,
+            chargerW = chargerW,
         )
         return reading to Learned(micro, inverted)
     }

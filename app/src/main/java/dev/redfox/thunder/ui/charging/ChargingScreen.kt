@@ -18,6 +18,7 @@ import dev.redfox.bedrock.theme.BrSpacing
 import dev.redfox.thunder.R
 import dev.redfox.thunder.app
 import dev.redfox.thunder.data.ChargeState
+import dev.redfox.thunder.data.ChargeTypes
 import dev.redfox.thunder.data.Fmt
 import dev.redfox.thunder.data.Live
 import dev.redfox.thunder.data.Plug
@@ -78,18 +79,15 @@ private fun Plugged(live: Live, settings: Settings, onGraph: (Metric) -> Unit) {
         Readout("Average", Fmt.int(s.avgMa), "mA")
     }
     val watts = abs(live.recentMa) * r.voltageMv / 1_000_000f
-    val speed = when {
-        full -> null
-        watts < 10f -> "slow"
-        watts < 20f -> "standard"
-        watts < 45f -> "fast"
-        else -> "very fast"
-    }
+    val type = ChargeTypes.of(live)
     val target = live.etaTargetMs?.let { " It reaches *${settings.chargeTarget}%* at *${Fmt.clock(r.timeMs + it)}*." } ?: ""
     Sentence(
         sentence(
-            if (speed == null) "*Full.* It's topping up in small sips now."
-            else "Charging at a *$speed* pace: *${Fmt.oneDecimal(watts)} W* from ${plugName(r.plug)}.$target"
+            when {
+                full -> "*Full.* It's topping up in small sips now."
+                type == null -> "Plugged into ${plugName(r.plug)}, but the phone is using more than it gets."
+                else -> "*${type.name}* from ${plugName(r.plug)}, *${Fmt.oneDecimal(watts)} W* into the battery right now.$target"
+            }
         )
     )
     Section("Last 15 minutes")
@@ -105,7 +103,8 @@ private fun Plugged(live: Live, settings: Settings, onGraph: (Metric) -> Unit) {
     Section("This charge")
     val hot = Fmt.temp(s.maxTempC, settings.tempUnit)
     TileGrid(
-        listOf(
+        listOfNotNull(
+            type?.let { Tile("Charging", it.name, null, it.basis, R.drawable.ic_nav_charging) },
             Tile("Started", Fmt.clock(s.startMs), null, "At ${s.startLevel}%, ${Fmt.duration(r.timeMs - s.startMs)} ago", R.drawable.ic_clock),
             Tile("Added", "+${Fmt.int(s.mah)}", "mAh", "+${r.level - s.startLevel}% so far", R.drawable.ic_plus_circle),
             Tile("Lowest", if (s.count > 0) Fmt.signed(s.minMa) else "–", "mA", "Lowest current this charge", R.drawable.ic_arrow_down),
@@ -115,6 +114,7 @@ private fun Plugged(live: Live, settings: Settings, onGraph: (Metric) -> Unit) {
                 "Added ÷ full battery", R.drawable.ic_cycle),
         )
     )
+    if (type != null) Text2(type.note + " Watts here are what reaches the battery, so they read lower than the charger's label.")
     Text2("Speed changes with heat and level: phones slow down past 80% and when warm, so a charger rarely holds its rated watts for long.")
 }
 

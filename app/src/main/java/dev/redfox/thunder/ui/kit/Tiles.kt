@@ -64,7 +64,7 @@ private fun InfoTile(t: Tile, modifier: Modifier) {
                 }
             }
             // Words ("Good", "Li-ion") sit smaller than numbers so they don't outshout them.
-            else -> Text(t.value, style = type.headline, color = colors.textPrimary, maxLines = 1)
+            else -> Text(t.value, style = type.headline, color = colors.textPrimary, maxLines = 2)
         }
         if (t.caption != null && !missing) {
             Spacer(Modifier.size(2.dp))
