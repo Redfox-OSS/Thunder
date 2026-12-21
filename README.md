@@ -9,6 +9,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 ![No internet permission](https://img.shields.io/badge/network-none-success)
 ![No ads](https://img.shields.io/badge/ads-none-success)
+[![Release](https://img.shields.io/github/v/release/debz-g/Thunder)](https://github.com/debz-g/Thunder/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 A battery monitor for Android that shows what your battery is actually doing: live current and watts, how long it
@@ -22,7 +23,10 @@ and bubbles at a speed set by the real current, so a fast charger visibly boils 
 it fills to the brim and a band of light climbs through it. On Health, the capacity you've lost since new is a
 hatched band at the top. On Usage, today's battery use is stacked in layers, one per app.
 
-> **Status: in development.** There is no release yet. Build it from source (see below).
+## Download
+
+Get the APK from the [latest release](https://github.com/debz-g/Thunder/releases/latest) and install it (Android 12
+or newer). Updates are signed with the same key, so later releases install over it and keep your history.
 
 ## Screenshots
 
@@ -115,8 +119,9 @@ Requirements: JDK 21 and the Android SDK (compile SDK 36.1). Android 12 or newer
 ./gradlew :app:installDebug
 ```
 
-Release builds are minified with R8 (`./gradlew :app:assembleRelease`). There's no release signing key in this
-repository yet, so release builds are signed with the debug key.
+Release builds are minified with R8 (`./gradlew :app:assembleRelease`). They're signed with the key named in a
+gitignored `keystore.properties` in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without
+it they fall back to the debug key, so a fresh clone still builds.
 
 **Demo mode.** Debug builds can show scripted readings and a week of sample history, which is how the screenshots
 above were made. It replaces the saved history on that device:
