@@ -4,12 +4,12 @@
 
 # Thunder
 
-[![CI](https://github.com/debz-g/Thunder/actions/workflows/ci.yml/badge.svg)](https://github.com/debz-g/Thunder/actions/workflows/ci.yml)
+[![CI](https://github.com/Redfox-OSS/Thunder/actions/workflows/ci.yml/badge.svg)](https://github.com/Redfox-OSS/Thunder/actions/workflows/ci.yml)
 ![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 ![No internet permission](https://img.shields.io/badge/network-none-success)
 ![No ads](https://img.shields.io/badge/ads-none-success)
-[![Release](https://img.shields.io/github/v/release/debz-g/Thunder)](https://github.com/debz-g/Thunder/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Redfox-OSS/Thunder)](https://github.com/Redfox-OSS/Thunder/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 A battery monitor for Android that shows what your battery is actually doing: live current and watts, how long it
@@ -25,7 +25,7 @@ hatched band at the top. On Usage, today's battery use is stacked in layers, one
 
 ## Download
 
-Get the APK from the [latest release](https://github.com/debz-g/Thunder/releases/latest) and install it (Android 12
+Get the APK from the [latest release](https://github.com/Redfox-OSS/Thunder/releases/latest) and install it (Android 12
 or newer). Updates are signed with the same key, so later releases install over it and keep your history.
 
 ## Screenshots

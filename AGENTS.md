@@ -14,7 +14,7 @@ alarms, Bluetooth device batteries, a live notification, a floating overlay and 
   (KSP), DataStore preferences, Glance widgets, Haze for the glass nav bar. No Hilt, no Navigation library.
 - **Design system:** [Bedrock](https://github.com/Redfox-OSS/bedrock) 0.2.0 (`dev.redfox:bedrock`) with the Moss
   accent, from its public Maven repo.
-- **Application id:** `dev.redfox.thunder`. Repository: `debz-g/Thunder` (public, GPL-3.0).
+- **Application id:** `dev.redfox.thunder`. Repository: `Redfox-OSS/Thunder` (public, GPL-3.0).
 - **Released:** 1.0.0 on GitHub Releases. Updates must be signed with the same key (see "Releases").
 
 ## Non-negotiables
