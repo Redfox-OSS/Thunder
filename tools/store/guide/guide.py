@@ -23,14 +23,18 @@ sec("Create the app",
   ("Default language", "English (United States) – en-US"), ("App or game", "App"), ("Free or paid", "Free"), ("Contact email", "hello@debayan.space"),
   ("Developer Program Policies", "Read and tick"), ("US export laws", "Read and tick"), ("Play App Signing terms", "Read and tick")], "Field"),
  note("If it says the package name needs registration or proof of ownership, that’s expected. Go to step 3. If it doesn’t, skip step 3."))
-sec("Prove you own the package name (only if asked)",
+sec("Prove you own the name (if asked)",
  "<p>Thunder 1.0.0 is already on GitHub, so Android knows <b>dev.redfox.thunder</b>. Google may ask you to prove you hold the key that signed it. You did the same for Alarmzy.</p>",
  path("Android developer verification", "Package names", "dev.redfox.thunder", "Add key"),
  steps("Pick the key whose SHA-256 fingerprint is:<br><code>B3:B7:A3:E9:6C:72:05:7F:9B:33:A0:1B:E0:94:05:D7:<wbr>E9:E5:D6:A9:BE:1C:2A:A1:18:F9:C1:66:D6:93:54:F2</code>",
-  "Play Console shows a short code. Copy it.",
-  "Open Terminal and run these two lines, with your code between the quotes:<pre class='cmd'>cd ~/debz/\"Thunder playstore/5 Key ownership proof (if asked)\"\n./make-ownership-apk.sh \"PASTE-THE-CODE-HERE\"</pre>",
-  "It creates <b>thunder-ownership-proof.apk</b> in that folder. Upload it in Play Console.",
+  "Play Console shows a short code. Compare it with the one in <b>5 Key ownership proof (if asked) / CHECK THIS CODE FIRST.txt</b>. Google ties the code to your developer account, so it should be the same one you got for Alarmzy.",
+  "If it’s the same, upload <b>thunder-ownership-proof.apk</b> from that folder. It’s already signed.",
   "Wait for the email saying the name is registered. Then carry on."),
+ "<h3>If the code is different</h3>",
+ steps("Unzip <b>Thunder Signing Key.zip</b> from your Drive into Downloads, so you have a folder called <b>Thunder Signing</b>.",
+  "Open Terminal. Type <b>bash</b> and a space, drag <b>make-ownership-apk.sh</b> into the window, then type the new code in quotes and press Return.",
+  "Upload the new <b>thunder-ownership-proof.apk</b> from your Downloads folder.",
+  "If it says Java isn’t installed, install Android Studio and try again."),
  note("The proof APK is only for this check. Don’t upload it as a release or share it."))
 sec("Choose the signing key",
  "<p>Do this <b>before</b> your first release. Google signs the app that people download. By default it makes a new key, but Thunder on GitHub uses your own key, and Android refuses to update an app when the key is different.</p>",
@@ -38,9 +42,11 @@ sec("Choose the signing key",
   ("<b>Let Google make a key</b><br>Default, nothing to do", "Anyone with the GitHub version must uninstall it first, and their history is lost.")], "Option", "What it means"),
  "<h3>To use your own key</h3>", path("Your app", "Protected with Play", "Play Store protection", "Manage Play app signing", "Change key"),
  steps("Choose <b>Provide a copy of your app signing key by following the instructions</b>. The console gives you a tool (pepk.jar) and an encryption key file to download.",
-  "Run the command it shows. Use these values in it:" + table([("Keystore", "/Users/debz/Documents/Thunder Signing/thunder-release.jks<br>Put quotes around it, because the folder name has a space."), ("Alias", "thunder"), ("Passwords", "In the file Thunder/keystore.properties. Type them only in Terminal.")], "Value"),
+  "Unzip <b>Thunder Signing Key.zip</b> from your Drive into Downloads. Put the two downloaded files in Downloads too.",
+  "Open Terminal and run these two lines first. The second lets this Mac find Java:<pre class='cmd'>cd ~/Downloads\nexport PATH=\"/opt/homebrew/opt/openjdk@21/bin:$PATH\"</pre>",
+  "Run the command Play Console shows. Use these values in it:" + table([("Keystore", "\"Thunder Signing/thunder-release.jks\"<br>Keep the quotes, because the folder name has a space."), ("Alias", "thunder"), ("Passwords", "In Thunder Signing / keystore.properties. Type them only in Terminal. Nothing shows while you type.")], "Value"),
   "Upload the zip file it creates.", "Check that the app signing certificate now shows the SHA-256 fingerprint from step 3, starting <b>B3:B7:A3</b>."),
- note("<b>Back up the key today.</b> The folder Documents / Thunder Signing has only the key file, with no copy of its password. Save the key file and its password somewhere safe that isn’t this Mac, such as your password manager. If you lose them, you can’t update the GitHub version.", "warn"))
+ note("<b>Keep Thunder Signing Key.zip safe.</b> It has the key and its password. If you lose it, you can’t update the GitHub version. When you finish this step, delete the unzipped copy from Downloads.", "warn"))
 sec("Fill in App content",
  path("Your app", "Monitor and improve", "Policy and programs", "App content"),
  "<p>Each of these is a separate form. Some appear only after you upload the bundle in step 7. If one isn’t there yet, come back to it.</p>",
@@ -110,30 +116,44 @@ sec("Go live",
  "<p>The address will be <b>play.google.com/store/apps/details?id=dev.redfox.thunder</b>.</p>",
  "<h3>If Google rejects something</h3>",
  table([("Foreground service", "Check that the video opens in a private browser window, and that the form says Special use. Then reply with the text from file 05."), ("Usage access or installed apps", "Thunder asks only when the user opens the Usage tab, says why first, and doesn’t request the permission to see all apps."),
-  ("Privacy policy", "Check that the link opens. It’s also in the app: Settings, then Data, then Privacy policy."), ("Anything else", "Send me the exact email text and I’ll work out the fix.")], "It mentions", "What to do"))
+  ("Privacy policy", "Check that the link opens. It’s also in the app: Settings, then Data, then Privacy policy."), ("Anything else", "Give Claude the exact email text, together with <b>10 notes for Claude on another account.txt</b>.")], "It mentions", "What to do"))
+
+sec("Update Thunder later",
+ "<p>You’ll need this if testers find a problem. Nothing here depends on the old Mac account.</p>",
+ "<h3>The easy way</h3>",
+ steps("Open Claude Code and start with the text in <b>4 Text to paste / 10 notes for Claude on another account.txt</b>.", "Add what you want changed at the end.", "Give it the unzipped <b>Thunder Signing</b> folder’s location when it’s time to build."),
+ "<h3>By hand</h3>",
+ steps("Install Android Studio and open the project from <b>github.com/Redfox-OSS/Thunder</b>.",
+  "Copy <b>keystore.properties</b> from your key zip into the project’s main folder. Change its <b>storeFile</b> line to where the .jks file is now.",
+  "In <b>app/build.gradle.kts</b>, raise <b>versionCode</b> to 3 and <b>versionName</b> to 1.0.2.",
+  "In the project’s Terminal, run:<pre class='cmd'>./gradlew :app:bundleRelease</pre>",
+  "Upload <b>app/build/outputs/bundle/release/app-release.aab</b> to the closed testing track."),
+ note("Never upload a build made without keystore.properties. It would be signed with a test key, and Play would reject it.", "warn"),
+ "<h3>GitHub version (optional)</h3>",
+ "<p>GitHub still offers 1.0.0. To update it, open the repo’s Releases page, draft a new release with the tag <b>v1.0.1</b>, attach <b>6 GitHub release (optional) / Thunder-1.0.1.apk</b>, and paste in the text from SHA-256.txt.</p>")
 
 toc = "".join(f"<li><span>{e(t)}</span></li>" for t, _ in S)
 body = "".join(f'<section><h2><em>{i}</em>{e(t)}</h2>{b}</section>' for i, (t, b) in enumerate(S, 1))
 pathlib.Path(sys.argv[2]).write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Thunder: Google Play guide</title><style>
 @font-face{{font-family:Inter;src:url(/font.ttf);font-weight:100 900}}
 @page{{size:A4}}*{{box-sizing:border-box}}body{{margin:0;font:400 11pt/1.5 Inter,sans-serif;color:#1b211d}}
-h1{{font-weight:600;font-size:32pt;line-height:1.08;letter-spacing:-.03em;margin:14px 0 10px}}.lead{{font-size:13pt;color:#4a554e;margin:0 0 20px;max-width:34em}}
-.logo{{width:56px;border-radius:13px}}h2{{font-weight:600;font-size:20pt;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;display:flex;gap:12px;align-items:center;break-after:avoid}}
+h1{{font-weight:600;font-size:28pt;line-height:1.08;letter-spacing:-.03em;margin:14px 0 10px}}.lead{{font-size:13pt;color:#4a554e;margin:0 0 20px;max-width:34em}}
+.logo{{width:44px;border-radius:13px}}h2{{font-weight:600;font-size:20pt;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;display:flex;gap:12px;align-items:center;break-after:avoid}}
 h2 em{{flex:none;font-style:normal;font-size:13pt;width:34px;height:34px;border-radius:10px;background:#63D687;color:#06281a;display:grid;place-items:center;letter-spacing:0}}
 h3{{font-size:13pt;font-weight:600;margin:20px 0 6px;break-after:avoid}}section,.pb{{break-before:page}}.pb{{margin-top:0}}p{{margin:8px 0}}
 .path{{color:#1d6b45;font-weight:600;font-size:10pt;break-after:avoid}}.path i{{font-style:normal;color:#9bb3a5;margin:0 2px}}
 table{{width:100%;border-collapse:collapse;margin:10px 0 14px}}th{{text-align:left;font-size:9.5pt;font-weight:600;color:#5c6a61;padding:4px 10px;border-bottom:1.5px solid #1b211d}}
 td{{padding:7px 10px;border-bottom:1px solid #dbe3de;vertical-align:top}}td:first-child{{width:36%;color:#38423c}}tr{{break-inside:avoid}}
-ol{{margin:8px 0;padding-left:22px}}li{{margin:6px 0;padding-left:4px}}li::marker{{font-weight:600;color:#1d6b45}}
+ol{{margin:8px 0;padding-left:24px}}li{{margin:6px 0;padding-left:4px}}li::marker{{font-weight:600;color:#1d6b45}}
 .note,.warn{{border-radius:10px;padding:11px 14px;margin:12px 0;background:#eaf7ef;break-inside:avoid}}.warn{{background:#fdf0dc}}
 .paste{{border:1px solid #cfdad3;border-radius:10px;margin:10px 0;break-inside:avoid}}.paste>b{{display:block;font-size:9.5pt;padding:7px 14px;border-bottom:1px solid #dbe3de;color:#1d6b45}}
 pre{{font:400 10pt/1.45 Inter,sans-serif;white-space:pre-wrap;margin:0;padding:10px 14px}}.cmd,code{{font-family:Menlo,monospace;font-size:8.8pt}}.cmd{{background:#111112;color:#e8f3ec;border-radius:8px;margin:6px 0}}
-.toc{{columns:2;column-gap:30px;margin:8px 0 18px}}.toc li{{break-inside:avoid;margin:4px 0}}
+.toc{{columns:2;column-gap:30px;margin:8px 0 18px}}.toc li{{break-inside:avoid;margin:2px 0}}
 .figs{{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0;break-inside:avoid}}figure{{margin:0;text-align:center;font-size:8.5pt;color:#5c6a61}}figure img{{width:100%;border-radius:5px;display:block;margin-bottom:2px}}
 </style><body><img class="logo" src="/store/icon-512.png"><h1>Thunder on Google Play</h1>
 <p class="lead">Do the steps in order. Every box you need to fill is listed with what to put in it. Copy long text from the files, not from this PDF, so the line breaks stay right.</p>
 <h3>The steps</h3><ol class="toc">{toc}</ol>
-<h3>What’s in the folder</h3>{table([("1 App bundle","The signed app to upload: version 1.0.1, code 2"),("2 Store images","Icon, feature graphic, 8 phone and 4 tablet screenshots"),("3 Review video","For Google’s reviewers only"),("4 Text to paste","All the text, one file per box"),("5 Key ownership proof","A small tool, needed only if Google asks")],"Folder","What it is")}
-<h3>How long it takes</h3><p>Filling everything in takes an afternoon. Then allow a few days for the first review, <b>14 full days</b> of testing with 12 people, and up to about 7 days for Google to approve production. Going public before mid-January isn’t possible.</p>
+<h3>What’s in the folder</h3>{table([("1 App bundle","The signed app to upload: version 1.0.1, code 2"),("2 Store images","Icon, feature graphic, 8 phone and 4 tablet screenshots"),("3 Review video","For Google’s reviewers only"),("4 Text to paste","All the text, one file per box"),("5 Key ownership proof","A signed file, needed only if Google asks"),("6 GitHub release","The same version as an APK, for GitHub only")],"Folder","What it is")}
+<h3>What you need besides this folder</h3><p>Your Google Play login, your YouTube login, <b>Thunder Signing Key.zip</b> from your Drive, and the Gmail addresses of about 15 testers.</p><h3>How long it takes</h3><p>Filling everything in takes an afternoon. Then allow a few days for the first review, <b>14 full days</b> of testing with 12 people, and up to about 7 days for Google to approve production. Going public before mid-January isn’t possible.</p>
 {note("I checked these steps against Google’s help pages on 27 December 2026, but I couldn’t see inside your Play Console. A menu or button may have a slightly different name.")}
 {body}</body></html>''')
