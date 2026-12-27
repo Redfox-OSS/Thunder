@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8">
+<!-- Google Play images. One charge runs across all eight phone images: the liquid is Thunder's own battery cell, falling
+     from full to empty and rising again when it's plugged in. store.html?set=phone|tablet|feature|icon, rendered by render.mjs. -->
+<style>
+@font-face{font-family:Inter;src:url(/font.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111112}
+body{font-family:Inter,sans-serif;color:#F3F2EF;font-feature-settings:"cv05","cv08","cv11";position:relative;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;overflow:hidden}
+h1{position:absolute;font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.dev{position:absolute;background:linear-gradient(160deg,#3a3a3f,#1b1b1d 45%,#2c2c30);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 40px 90px rgba(0,20,10,.5)}
+.dev img{display:block;width:100%}
+.dev .scr{overflow:hidden;position:relative;height:100%;background:#111112}
+.bar{position:absolute;inset:0 0 auto;height:4.3%;background:#111112}
+.bar img{width:100%;height:auto;position:absolute;top:0}
+</style><body></body>
+<script>
+const set=new URLSearchParams(location.search).get('set')||'phone';
+const S={
+ phone:{w:1080,h:1920,items:[
+  ['now','See what your battery is really doing'],
+  ['charging','Is it really fast charging?'],
+  ['health','Measure what your battery still holds'],
+  ['usage','Find the apps that drained it'],
+  ['alarms','Get told to unplug at 80%'],
+  ['now-tiles','Know what it loses with the screen off'],
+  ['history','Look back at every charge'],
+  ['full','Nothing leaves your phone']],
+  // the liquid's height at the left edge of each image, then the last right edge
+  lv:[.93,.80,.68,.55,.42,.30,.48,.72,.96]},
+ tablet:{w:1440,h:2560,items:[
+  ['now','See what your battery is really doing'],
+  ['health','Measure what your battery still holds'],
+  ['charging','Is it really fast charging?'],
+  ['history','Look back at every charge']],
+  lv:[.9,.68,.42,.55,.86]}};
+const G=[[0,'#C6DC86'],[.32,'#8ED79A'],[.68,'#5CC28A'],[1,'#3E8F66']];
+function liquid(cv,W,H,top,tones=1){ // same wave, back wave, lit surface and bubbles as Cell.kt
+  const x=cv.getContext('2d');cv.width=W;cv.height=H;
+  const path=(dy,ph)=>{x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=4)x.lineTo(i,top(i)+dy+Math.sin(i/170+ph)*16+Math.sin(i/71+ph*2)*5);x.lineTo(W,H);x.closePath()};
+  path(-26,2.2);x.fillStyle='rgba(120,205,160,.35)';x.fill();
+  path(0,0);x.save();x.clip();
+  const g=x.createLinearGradient(0,H*.05,0,H);G.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,W,H);
+  let r=9;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+  for(let i=0;i<W*H/42000;i++){const bx=rnd()*W,by=rnd()*H,b=3+rnd()*rnd()*17;if(by<top(bx)+50)continue;x.globalAlpha=.10+rnd()*.28;x.fillStyle='#F1FFF4';x.beginPath();x.arc(bx,by,b,0,7);x.fill()}
+  x.restore();x.globalAlpha=1}
+const el=(p,c,s)=>{const e=document.createElement('div');e.className=c;Object.assign(e.style,s);p.append(e);return e};
+const px=n=>n+'px';
+function device(p,src,x,y,w,ratio,rad,pad){const d=el(p,'dev',{left:px(x),top:px(y),width:px(w),height:px((w-2*pad)*ratio+2*pad),padding:px(pad),borderRadius:px(rad)});
+  const s=el(d,'scr',{borderRadius:px(rad-pad)});const i=new Image;i.src=src;s.append(i);
+  // usage comes from a real phone (it has the app icons); give it the same clean status bar as the rest
+  if(src.includes('usage')){const b=el(s,'bar',{});b.style.overflow='hidden';const c=new Image;c.src='/raw/phone/now.png';b.append(c)}return d}
+if(S[set]){const {w,h,items,lv}=S[set],n=items.length,W=w*n;document.body.style.cssText=`width:${W}px;height:${h}px`;
+  const top=i=>{const f=Math.min(i/w,n-1e-6),k=f|0,t=f-k,s=t*t*(3-2*t);return h*(1-(lv[k]+(lv[k+1]-lv[k])*s)*.80)+0};
+  const cv=document.createElement('canvas');document.body.append(cv);liquid(cv,W,h,top);
+  items.forEach(([n,t],i)=>{const p=el(document.body,'t',{left:px(i*w),top:0,width:px(w),height:px(h)});
+    const ph=set==='phone',m=w*.075;
+    const H1=document.createElement('h1');H1.textContent=t;Object.assign(H1.style,{left:px(m),top:px(h*.055),width:px(w-2*m),fontSize:px(w*(ph?.092:.074))});p.append(H1);
+    const dw=w*(ph?.76:.74);device(p,`/raw/${set}/${n}.png`,(w-dw)/2,h*(ph?.235:.21),dw,ph?2340/1080:1.6,ph?92:58,ph?17:26)});
+}else if(set==='feature'){document.body.style.cssText='width:1024px;height:500px';
+  const cv=document.createElement('canvas');document.body.append(cv);liquid(cv,1024,500,i=>500*(.80-.52*Math.pow(i/1024,1.5)));
+  const h1=document.createElement('h1');h1.textContent='See what your battery is really doing';Object.assign(h1.style,{left:'60px',top:'78px',width:'500px',fontSize:'60px'});document.body.append(h1);
+  device(document.body,'/raw/phone/charging.png',650,60,290,2340/1080,38,8);
+}else{document.body.style.cssText='width:512px;height:512px';document.body.innerHTML='<svg width="512" height="512" viewBox="0 0 104 104"><rect width="104" height="104" fill="#63D687"/><g fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="34" y="24" width="36" height="56" rx="9" fill="none" stroke-width="7"/><path d="M54 37 L45 53 L52 53 L50 66 L59 50 L52 50 Z" stroke-width="3.5"/></g></svg>'}
+window.ready=Promise.all([document.fonts.load('500 60px Inter'),...[...document.images].map(i=>i.decode())]);
+</script>

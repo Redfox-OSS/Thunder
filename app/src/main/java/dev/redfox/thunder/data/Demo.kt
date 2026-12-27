@@ -24,7 +24,7 @@ class Demo(val scene: DemoScene) {
     fun reading(): Reading {
         val t = now
         return when (scene) {
-            DemoScene.Charging -> Reading(t, 43, ChargeState.Charging, Plug.Ac, jitter(1903, 70), 4012, 34.6f, 2580, 184, 2, "Li-ion", true, chargerW = 25f)
+            DemoScene.Charging -> Reading(t, 43, ChargeState.Charging, Plug.Ac, jitter(5900, 90), 4012, 34.6f, 2580, 184, 2, "Li-ion", true, chargerW = 25f)
             DemoScene.Draining -> Reading(t, 62, ChargeState.Discharging, Plug.None, -jitter(570, 45), 3875, 36.2f, 3540, 184, 2, "Li-ion", true)
             DemoScene.Full -> Reading(t, 100, ChargeState.Full, Plug.Usb, jitter(4, 3), 4345, 31.8f, 5720, 184, 2, "Li-ion", true)
         }
@@ -32,15 +32,16 @@ class Demo(val scene: DemoScene) {
 
     fun session(r: Reading): Session = when (scene) {
         DemoScene.Charging -> Session(
-            SessionKind.Charge, r.timeMs - 12 * 60_000, 38, mah = 310f, minMa = 1420, maxMa = 2050,
-            sumMa = 1_117.0 * 360, count = 360, maxTempC = 35.1f, screenOnMs = 4 * 60_000, screenOffMs = 8 * 60_000,
+            SessionKind.Charge, r.timeMs - 12 * 60_000, 23, mah = 1150f, minMa = 4210, maxMa = 6240,
+            sumMa = 5_750.0 * 360, count = 360, maxTempC = 35.1f, screenOnMs = 4 * 60_000, screenOffMs = 8 * 60_000,
+            screenOnMah = 380f, screenOffMah = 770f,
             plug = Plug.Ac.name,
         )
         DemoScene.Draining -> Session(
             SessionKind.Discharge, r.timeMs - (5 * 60 + 53) * 60_000L, 96, mah = 1950f, minMa = -1840, maxMa = -95,
             sumMa = 410.0 * 2000, count = 2000, maxTempC = 38.4f,
             screenOnMs = (108) * 60_000L, screenOffMs = (245) * 60_000L, deepSleepMs = (221) * 60_000L,
-            screenOnMah = 1240f, screenOffMah = 310f,
+            screenOnMah = 1480f, screenOffMah = 470f,
         )
         DemoScene.Full -> Session(
             SessionKind.Charge, r.timeMs - 96 * 60_000, 21, mah = 4519f, minMa = 0, maxMa = 2410,
@@ -54,7 +55,7 @@ class Demo(val scene: DemoScene) {
         val t = endMs - (449 - i) * 2_000L
         val x = i / 449f
         val ma = when (scene) {
-            DemoScene.Charging -> if (x < 0.1f) (300 + x * 16_000).roundToInt() else (1880 + 90 * sin(x * 40) + rnd.nextInt(-60, 60)).roundToInt()
+            DemoScene.Charging -> if (x < 0.1f) (300 + x * 54_000).roundToInt() else (5850 + 190 * sin(x * 40) + rnd.nextInt(-90, 90)).roundToInt()
             DemoScene.Draining -> -(520 + rnd.nextInt(-50, 50) + if (x in 0.42f..0.5f) 900 else 0 + if (x in 0.7f..0.73f) 400 else 0)
             DemoScene.Full -> rnd.nextInt(-8, 12)
         }

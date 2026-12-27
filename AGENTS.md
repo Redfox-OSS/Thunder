@@ -124,6 +124,15 @@ from `tools/frame/banner.html` and `icon.html`.
   docs.
 - Never commit `keystore.properties`, `*.jks`, `local.properties` or `design/` (all gitignored).
 
+## Google Play
+
+- `node tools/store/render.mjs <folder>` renders the icon, feature graphic and screenshots from `tools/store/raw/` (demo mode shots);
+  `node tools/store/guide/guide.mjs "<Play Store folder>"` writes the owner's PDF guide. The upload folder is `../Thunder playstore`.
+- Play's rules shape the app: no `QUERY_ALL_PACKAGES` (the `<queries>` block covers names and icons), a Stop button on the live
+  notification, and a privacy policy link in Settings. The policy, terms and help live at debayan.space/thunder/ (portfolio repo): keep them
+  true when the app reads, stores or asks for something new.
+- Cloud backup is off on purpose (`data_extraction_rules.xml`), so "nothing leaves your phone" stays true.
+
 ## Releases
 
 - Bump `versionCode` (and `versionName`) in `app/build.gradle.kts` for every release; Android refuses an update with
