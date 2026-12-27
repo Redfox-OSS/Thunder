@@ -89,10 +89,9 @@ or newer). Updates are signed with the same key, so later releases install over 
 | Permission | Why |
 |---|---|
 | Notifications | The always-on notification that keeps readings coming and shows the status bar number; alarms |
-| Foreground service (special use) | Readings and charge logging continue while the app is closed |
+| Foreground service (special use) | Readings and charge logging continue while the app is closed. The notification has a button to stop it |
 | Start at boot | Monitoring resumes after a restart |
 | Usage access (you grant it in Settings) | Knowing which app is on screen, for battery use per app |
-| See all apps | Showing app names and icons in the usage list |
 | Nearby devices (Bluetooth) | Reading the battery level of paired devices |
 | Display over other apps (you grant it in Settings) | The floating readout |
 

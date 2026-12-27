@@ -61,6 +61,7 @@ object Notifications {
             .setContentIntent(open(context))
             .setCategory(Notification.CATEGORY_STATUS)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .addAction(Notification.Action.Builder(null, "Stop monitoring", MonitorService.stopIntent(context)).build())
         if (live == null) {
             return b.setSmallIcon(R.drawable.ic_stat_thunder).setContentTitle("Reading the battery").build()
         }

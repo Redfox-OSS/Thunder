@@ -120,7 +120,7 @@ fun UsageScreen(live: Live?, onSettings: () -> Unit) {
                         style = BedrockTheme.typography.headline, color = BedrockTheme.colors.textPrimary,
                     )
                     Text(
-                        "Thunder needs usage access to know which app is on screen. Nothing leaves your phone.",
+                        "Thunder needs usage access to see which app is on screen, even while Thunder is closed, and count its battery use. Nothing leaves your phone.",
                         style = BedrockTheme.typography.body, color = BedrockTheme.colors.textSecondary,
                         modifier = Modifier.padding(top = BrSpacing.S, bottom = BrSpacing.L),
                     )

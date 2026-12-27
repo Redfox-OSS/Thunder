@@ -64,6 +64,9 @@ import dev.redfox.thunder.service.MonitorService
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
+/** Google Play links here too, so the address must not change. */
+private const val PRIVACY_POLICY = "https://debayan.space/thunder/privacy-policy"
+
 private fun Context.save(change: (Settings) -> Settings) {
     app.scope.launch { app.settings.update(change) }
 }
@@ -132,7 +135,11 @@ fun SettingsPage(settings: Settings, onBack: () -> Unit, onAlarms: () -> Unit, o
         item { Calibration(settings) }
         group("Data") {
             ListRow("Clear history", subtitle = "Removes saved charges and drains, and health measurements",
-                leading = { IconTile(painterResource(R.drawable.ic_trash)) }, onClick = { confirmClear = true })
+                leading = { IconTile(painterResource(R.drawable.ic_trash)) }, divider = true, onClick = { confirmClear = true })
+            // Opens in the browser; Thunder itself has no internet permission. Does nothing on a phone without one.
+            ListRow("Privacy policy", subtitle = "Opens debayan.space in your browser",
+                leading = { IconTile(painterResource(R.drawable.ic_shield)) }, chevron = true,
+                onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY))) } })
         }
         item {
             Text(

@@ -1,6 +1,7 @@
 package dev.redfox.thunder.service
 
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -103,6 +104,10 @@ class MonitorService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ActionStop) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
         // Bluetooth permission may have just been granted, or the overlay switched on.
         app.bluetooth.start()
         wake.trySend(Unit)
@@ -120,6 +125,13 @@ class MonitorService : Service() {
     }
 
     companion object {
+        private const val ActionStop = "dev.redfox.thunder.STOP"
+
+        /** The notification's Stop button. Monitoring starts again when Thunder is opened or the phone restarts. */
+        fun stopIntent(context: Context): PendingIntent = PendingIntent.getService(
+            context, 1, Intent(context, MonitorService::class.java).setAction(ActionStop), PendingIntent.FLAG_IMMUTABLE,
+        )
+
         fun start(context: Context) {
             ContextCompat.startForegroundService(context, Intent(context, MonitorService::class.java))
         }
