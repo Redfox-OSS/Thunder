@@ -1,0 +1,5 @@
+// node scripts/stills.mjs <out folder> <seconds...> : a few frames, quickly, for checking the edit.
+import {bundle} from '@remotion/bundler'; import {renderStill, selectComposition, openBrowser} from '@remotion/renderer'; import path from 'node:path';
+const [out, ...ts] = process.argv.slice(2), id = process.env.COMP ?? 'Thunder', serveUrl = await bundle({entryPoint: path.resolve('src/index.tsx')}), b = await openBrowser('chrome', {chromiumOptions: {gl: 'angle'}});
+const composition = await selectComposition({serveUrl, id, puppeteerInstance: b, inputProps: {}});
+let i = 0; await Promise.all(Array.from({length: 4}, async () => { while (i < ts.length) { const t = ts[i++]; await renderStill({composition, serveUrl, puppeteerInstance: b, inputProps: composition.props, frame: Math.round(+t * composition.fps), output: `${out}/${(+t).toFixed(2).padStart(5, '0')}.jpeg`, imageFormat: 'jpeg', jpegQuality: 85, chromiumOptions: {gl: 'angle'}, scale: +(process.env.SCALE ?? 0.5)}); } })); await b.close({silent: true}); process.exit(0);

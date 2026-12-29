@@ -1,0 +1,39 @@
+{
+  "bpm": 100,
+  "duration": 48,
+  "plugIn": 4.2,
+  "drop": 6,
+  "unplugFast": 10.8,
+  "plugSlow": 12.0,
+  "unplugSlow": 14.7,
+  "plugFast": 15.6,
+  "climb": [
+    18.0,
+    20.3
+  ],
+  "alarm": 20.4,
+  "unplug": 22.8,
+  "usage": 27.6,
+  "bands": [
+    28.2,
+    28.8,
+    29.4,
+    30.0,
+    30.6
+  ],
+  "health": 32.4,
+  "hatch": 33.6,
+  "home": 37.2,
+  "widgets": [
+    37.8,
+    38.1,
+    38.4,
+    38.7
+  ],
+  "card": 39.6,
+  "flood": [
+    41.4,
+    43.1
+  ],
+  "logo": 43.2
+}

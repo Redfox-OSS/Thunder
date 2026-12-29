@@ -15,7 +15,10 @@ alarms, Bluetooth device batteries, a live notification, a floating overlay and 
 - **Design system:** [Bedrock](https://github.com/Redfox-OSS/bedrock) 0.2.0 (`dev.redfox:bedrock`) with the Moss
   accent, from its public Maven repo.
 - **Application id:** `dev.redfox.thunder`. Repository: `Redfox-OSS/Thunder` (public, GPL-3.0).
-- **Released:** 1.0.0 on GitHub Releases. Updates must be signed with the same key (see "Releases").
+- **Released:** 1.0.1 (version code 2) on GitHub Releases and uploaded to Google Play:
+  <https://play.google.com/store/apps/details?id=dev.redfox.thunder>. On 29 December 2026 that page was not public yet (it returned
+  "Not Found" when signed out); the Play build was installed and running on the owner's S23. The next upload needs version code 3.
+  Updates must be signed with the same key (see "Releases").
 
 ## Non-negotiables
 
@@ -63,6 +66,8 @@ app/src/test/            FormatTest, ChargeTypeTest
 app/schemas/             Exported Room schemas: commit every version
 docs/                    banner.png, icon.png, raw/ (device shots), screenshots/ (framed, used by the README)
 tools/frame/             HTML that frames docs/raw into docs/screenshots and renders the banner and icon
+tools/store/             Google Play images and the owner's PDF guide (see "Google Play")
+tools/video/             The YouTube film and the social cut, drawn in code with Remotion (see "Videos")
 design/                  Mockups and reference shots: gitignored (third-party and personal screenshots)
 ```
 
@@ -132,6 +137,23 @@ from `tools/frame/banner.html` and `icon.html`.
   notification, and a privacy policy link in Settings. The policy, terms and help live at debayan.space/thunder/ (portfolio repo): keep them
   true when the app reads, stores or asks for something new.
 - Cloud backup is off on purpose (`data_extraction_rules.xml`), so "nothing leaves your phone" stays true.
+
+## Videos
+
+`tools/video/` makes two videos with no footage: `Thunder` (48 s, 16:9, for YouTube) and `ThunderShort` (21 s, 4:5, for social).
+Install once with `npm install`, then `npm run music`, `npm run render` (4K) and `npm run render:short`. Output goes to `out/`
+(gitignored).
+
+- `src/times.json` holds every time in the film; picture and sound both read it. It runs at 100 BPM: a beat is 0.6 s, a bar 2.4 s.
+  `src/cuts.json` lists the pieces of the film the short cut plays; keep its joins on beats.
+- `src/Cell.tsx` is a port of `ui/kit/Cell.kt`, and `src/Phone.tsx` lays the screens out in the app's dp. If the app's look changes,
+  change these too, or the videos show an app that doesn't exist. Readings are the demo mode's sample data.
+- `scripts/sound.mjs` synthesises the music and effects, so there is nothing to license. `scripts/stills.mjs <folder> <seconds...>`
+  renders single frames for checking (`COMP=ThunderShort` for the short one).
+- `render.mjs`, `guide.mjs` and the scripts in `tools/store/` borrow `puppeteer-core` from the owner's portfolio checkout; the
+  videos don't.
+- Google's foreground service form uses a separate, plain recording of the real steps, not these films. It isn't in the repo; it's
+  in the owner's Play folder.
 
 ## Releases
 

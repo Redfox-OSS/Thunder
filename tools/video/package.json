@@ -1,0 +1,24 @@
+{
+  "name": "thunder-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Thunder's film, drawn in code with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Thunder out/thunder-film-4k.mp4 --scale=2 --crf=17 --audio-bitrate=256k",
+    "render:short": "remotion render ThunderShort out/thunder-short.mp4 --crf=16 --audio-bitrate=256k",
+    "music": "node scripts/sound.mjs && ffmpeg -loglevel error -y -i public/film.wav -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k public/film.m4a && node scripts/sound.mjs short && ffmpeg -loglevel error -y -i public/short.wav -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k public/short.m4a",
+    "thumb": "remotion still Thumb out/thumbnail.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.32",
+    "typescript": "7.0.2"
+  }
+}
